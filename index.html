@@ -6,7 +6,7 @@
 <title>Arquivo Jafar Panahi</title>
 <link id="faviconLink" rel="icon" href="">
 <style>
-:root{--bg:#0f172a;--bg-translucent:rgba(15,23,42,.95);--card:#1e293b;--text:#f8fafc;--muted:#cbd5e1;--primary:#38bdf8;--primary-dark:#0ea5e9;--border:#334155;--edit:#f59e0b;--font:"Times New Roman",Times,serif;--text-align:left;--divider:var(--primary);--divider-glow:rgba(56,189,248,.45);--box:var(--card);--side-box:var(--bg);--tl-line:var(--border);--tl-dot:var(--primary);--tl-date:var(--primary);--tl-text:var(--muted)}
+:root{--bg:#0f172a;--bg-translucent:rgba(15,23,42,.95);--card:#1e293b;--text:#f8fafc;--muted:#cbd5e1;--primary:#38bdf8;--primary-dark:#0ea5e9;--border:#334155;--edit:#f59e0b;--font:"Times New Roman",Times,serif;--text-align:left;--divider:var(--primary);--divider-glow:rgba(56,189,248,.45);--box:var(--card);--side-box:var(--bg);--tl-line:var(--border);--tl-dot:var(--primary);--tl-date:var(--primary);--tl-text:var(--muted);--poster-w:210px;--film-lb:var(--primary);--film-ac:var(--primary);--film-link-text:#0f172a}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;font-size:18px;text-align:var(--text-align);transition:padding-left .3s ease}
@@ -34,17 +34,18 @@ section:nth-of-type(even){background:rgba(148,163,184,.08)}
 .home-photo{display:flex;justify-content:center;align-items:flex-start;min-width:0;align-self:start}
 .home-photo img{width:100%;max-width:380px;border-radius:16px;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .home-photo .caption{text-align:center;color:var(--muted);font-size:.9rem;margin-top:.75rem}
-.films-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.films-grid{display:grid;grid-template-columns:repeat(auto-fill,var(--poster-w));justify-content:center;gap:2rem 1.75rem}
 .film-card{position:relative;background:var(--box);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
 .film-card:hover{transform:translateY(-4px);border-color:var(--primary)}
 .film-poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#0b1220;display:block}
-.film-info{padding:1.2rem;display:flex;flex-direction:column;flex:1}
-.film-info h3{color:var(--primary);font-size:1.25rem;margin-bottom:.25rem}
-.film-meta{color:var(--muted);font-size:.9rem;margin-bottom:.75rem}
-.film-synopsis{color:var(--muted);font-size:.98rem;margin-bottom:1rem;flex:1}
-.film-links{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:auto}
-.film-links a{background:var(--primary);color:#0f172a;padding:.45rem .9rem;border-radius:8px;font-weight:700;font-size:.85rem;transition:background .2s}
-.film-links a:hover{background:var(--primary-dark);text-decoration:none}
+.film-info{padding:.8rem .85rem .9rem;display:flex;flex-direction:column;flex:1}
+.film-info h3{color:var(--primary);font-size:1.02rem;line-height:1.25;margin-bottom:.2rem}
+.film-meta{color:var(--muted);font-size:.78rem;line-height:1.3;margin-bottom:.55rem}
+.film-synopsis{color:var(--muted);font-size:.84rem;line-height:1.45;margin-bottom:.8rem;flex:1}
+.film-links{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:auto}
+.film-links a{background:var(--film-lb);color:var(--film-link-text);padding:.35rem .7rem;border-radius:7px;font-weight:700;font-size:.78rem;transition:filter .2s}
+.film-links a[data-link-key$="-access"]{background:var(--film-ac)}
+.film-links a:hover{filter:brightness(.88);text-decoration:none}
 .biblio-list{display:grid;gap:1.5rem}
 .biblio-item{position:relative;background:var(--box);border:1px solid var(--border);border-radius:16px;padding:1.5rem}
 .biblio-item h3{color:var(--primary);font-size:1.2rem;margin-bottom:.5rem}
@@ -229,6 +230,17 @@ body.viewer-mode #videos.is-empty,body.viewer-mode.no-videos .nav-videos-li{disp
 .video-item .remove-btn{top:6px;left:6px}
 #videoModalStatus{font-size:.85rem;min-height:1.2em;color:var(--muted)}
 .image-modal-actions button#videoModalSave{background:var(--primary);color:#0f172a;border-color:var(--primary)}
+/* abas verticais da barra lateral */
+.timeline.tabs-vertical{display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.timeline.tabs-vertical .timeline-head{grid-column:1;grid-row:1/3;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:8px 5px;border-bottom:none;border-right:1px solid var(--border);min-height:0}
+.timeline.tabs-vertical .timeline-toggle{order:-1}
+.timeline.tabs-vertical .side-tabs{flex:1;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:8px;min-height:0;overflow-y:auto;overflow-x:hidden}
+.timeline.tabs-vertical .side-tab{writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 6px;white-space:nowrap;text-align:center;max-width:none;font-size:12.5px}
+.timeline.tabs-vertical .side-title-row{grid-column:2;grid-row:1}
+.timeline.tabs-vertical .timeline-scroll{grid-column:2;grid-row:2}
+body.tl-collapsed .timeline.tabs-vertical{display:flex}
+body.tl-collapsed .timeline.tabs-vertical .timeline-head{flex-direction:row;justify-content:center;border-right:none;padding:10px 0}
+.poster-range{width:110px}
 </style>
 </head>
 <body class="tl-open">
@@ -549,6 +561,13 @@ body.viewer-mode #videos.is-empty,body.viewer-mode.no-videos .nav-videos-li{disp
 <div class="color-row"><input type="color" id="tlDatePicker" value="#38bdf8" /><span>Datas</span><button type="button" class="mini-reset" title="Voltar ao padrão">↺</button></div>
 <div class="color-row"><input type="color" id="tlTextPicker" value="#cbd5e1" /><span>Textos dos eventos</span><button type="button" class="mini-reset" title="Voltar ao padrão">↺</button></div>
 </details>
+<details class="panel-group"><summary>🎬 Filmes</summary>
+<div class="color-row"><input type="color" id="filmLbPicker" value="#38bdf8" /><span>Caixa de link “Letterboxd”</span><button type="button" class="mini-reset" title="Voltar ao padrão">↺</button></div>
+<div class="color-row"><input type="color" id="filmAcPicker" value="#38bdf8" /><span>Caixa de link “Acesso”</span><button type="button" class="mini-reset" title="Voltar ao padrão">↺</button></div>
+<div class="color-row"><input type="color" id="filmLinkTextPicker" value="#0f172a" /><span>Texto das caixas de link</span><button type="button" class="mini-reset" title="Voltar ao padrão">↺</button></div>
+<div class="color-row"><span>Tamanho dos pôsteres</span><input type="range" class="poster-range" id="posterWidthRange" min="140" max="320" step="10" value="210" /><b id="posterWidthVal" style="font-size:12px;color:var(--text);min-width:34px;text-align:right">210</b><button type="button" class="mini-reset" id="posterWidthReset" title="Voltar ao padrão">↺</button></div>
+</details>
+<div class="color-row"><span>Abas da barra lateral</span><select id="tabsOrientSelect"><option value="vertical">Vertical</option><option value="horizontal">Horizontal</option></select></div>
 <div class="color-row"><span style="flex:1;">Alinhamento padrão</span><select id="textAlignSelect"><option value="left">Esquerda</option><option value="center">Centralizado</option><option value="right">Direita</option><option value="justify">Justificado</option></select></div>
 </div>
 <div id="imageModal" class="image-modal"><div class="image-modal-content">
@@ -617,6 +636,8 @@ const REMOVED_CONTACT_KEY="__removed_contact__";
 const ADDED_VIDEOS_KEY="__added_videos__";
 const REMOVED_VIDEOS_KEY="__removed_videos__";
 const VIDEO_PREFIX="__video__";
+const POSTER_KEY="__poster_width__";
+const TABS_KEY="__side_tabs_orient__";
 const COLOR_SETTINGS=[
   {key:"__divider_color__",id:"dividerPicker",def:"#38bdf8",names:["--divider","--divider-glow"],vars:c=>{const[r,g,b]=hexToRgb(c);return{"--divider":c,"--divider-glow":"rgba("+r+","+g+","+b+",.45)"}}},
   {key:"__box_color__",id:"boxPicker",def:"#1e293b",names:["--box"],vars:c=>({"--box":c})},
@@ -624,7 +645,10 @@ const COLOR_SETTINGS=[
   {key:"__tl_line_color__",id:"tlLinePicker",def:"#334155",names:["--tl-line"],vars:c=>({"--tl-line":c})},
   {key:"__tl_dot_color__",id:"tlDotPicker",def:"#38bdf8",names:["--tl-dot"],vars:c=>({"--tl-dot":c})},
   {key:"__tl_date_color__",id:"tlDatePicker",def:"#38bdf8",names:["--tl-date"],vars:c=>({"--tl-date":c})},
-  {key:"__tl_text_color__",id:"tlTextPicker",def:"#cbd5e1",names:["--tl-text"],vars:c=>({"--tl-text":c})}
+  {key:"__tl_text_color__",id:"tlTextPicker",def:"#cbd5e1",names:["--tl-text"],vars:c=>({"--tl-text":c})},
+  {key:"__film_lb_color__",id:"filmLbPicker",def:"#38bdf8",names:["--film-lb"],vars:c=>({"--film-lb":c})},
+  {key:"__film_ac_color__",id:"filmAcPicker",def:"#38bdf8",names:["--film-ac"],vars:c=>({"--film-ac":c})},
+  {key:"__film_link_text_color__",id:"filmLinkTextPicker",def:"#0f172a",names:["--film-link-text"],vars:c=>({"--film-link-text":c})}
 ];
 const isEditor=new URLSearchParams(location.search).has(EDIT_PARAM);
 const faviconLink=document.getElementById("faviconLink");
@@ -636,6 +660,9 @@ function applyTheme(bg){const[r,g,b]=hexToRgb(bg);const lum=(0.299*r+0.587*g+0.1
 function validHex(c){return typeof c==="string"&&/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c)}
 function applyColorSetting(s,c){const root=document.documentElement;if(c&&validHex(c)){const v=s.vars(c);for(const n in v)root.style.setProperty(n,v[n])}else s.names.forEach(n=>root.style.removeProperty(n))}
 function applyColorSettings(p,l){COLOR_SETTINGS.forEach(s=>{const v=(isEditor&&l[s.key]!==undefined)?l[s.key]:(p&&p[s.key]);applyColorSetting(s,v||"")})}
+function applyPosterWidth(v){const n=parseInt(v,10);if(n>=100&&n<=500)document.documentElement.style.setProperty("--poster-w",n+"px");else document.documentElement.style.removeProperty("--poster-w")}
+function applyTabsOrient(v){const a=document.getElementById("timeline");if(a)a.classList.toggle("tabs-vertical",v!=="horizontal")}
+function applyLayoutSettings(p,l){const g=k=>(isEditor&&l[k]!==undefined)?l[k]:(p&&p[k]);applyPosterWidth(g(POSTER_KEY));applyTabsOrient(g(TABS_KEY))}
 function applyAlign(v){document.documentElement.style.setProperty("--text-align",v)}
 function getMergedList(pa,la){const m=new Map();(pa||[]).forEach(x=>{if(x&&x.id)m.set(x.id,x)});if(isEditor)(la||[]).forEach(x=>{if(x&&x.id)m.set(x.id,x)});return Array.from(m.values())}
 function getMergedSet(pa,la){const s=new Set();(pa||[]).forEach(x=>s.add(x));if(isEditor)(la||[]).forEach(x=>s.add(x));return s}
@@ -1058,12 +1085,13 @@ async function init(){
   const bg=(isEditor&&loc[BG_KEY])||pub[BG_KEY];if(bg)applyTheme(bg);
   const al=(isEditor&&loc[ALIGN_KEY])||pub[ALIGN_KEY];if(al)applyAlign(al);
   applyAddedItems(pub,loc);applyRemovedItems(pub,loc);
-  applyAll(pub,loc);applyColorSettings(pub,loc);applyFavicon(pub,loc);applyLinkEdits(pub,loc);applyAlignEdits(pub,loc);applyFontSizes(pub,loc);
+  applyAll(pub,loc);applyColorSettings(pub,loc);applyLayoutSettings(pub,loc);applyFavicon(pub,loc);applyLinkEdits(pub,loc);applyAlignEdits(pub,loc);applyFontSizes(pub,loc);
   applyVideos(pub,loc);setupResizeButtons();setupRemoveButtons();setupLinkButtons();applySizes(pub,loc);
   updateIndicator(pub,loc);updateVLabel();
   if(isEditor){
     const bgI=document.getElementById("bgColorPicker");if(bgI&&bg)bgI.value=bg;
     const alS=document.getElementById("textAlignSelect");if(alS&&al)alS.value=al;
+    {const g=k=>loc[k]!==undefined?loc[k]:pub[k];const pw=parseInt(g(POSTER_KEY),10)||210;const r=document.getElementById("posterWidthRange");if(r){r.value=pw;document.getElementById("posterWidthVal").textContent=pw}const so=document.getElementById("tabsOrientSelect");if(so)so.value=g(TABS_KEY)==="horizontal"?"horizontal":"vertical"}
     COLOR_SETTINGS.forEach(cs=>{const inp=document.getElementById(cs.id);if(!inp)return;const v=(loc[cs.key]!==undefined)?loc[cs.key]:pub[cs.key];inp.value=validHex(v)&&v.length===7?v:cs.def});
   }
 }
@@ -1233,6 +1261,13 @@ document.getElementById("textColorApply").addEventListener("click",()=>applyText
 document.getElementById("textColorClear").addEventListener("click",clearTextColor);
 document.getElementById("textSwatches").addEventListener("click",e=>{const b=e.target.closest("button[data-color]");if(b){colorPicker.value=b.dataset.color;applyTextColor(b.dataset.color)}});
 // Cores do site: aplicam e salvam a cada movimento do seletor (não dependem do evento "change").
+function commitSetting(key,val,def){const ed=loadEdits();const pubV=(window.__published||{})[key];if((val===def||val==="")&&pubV===undefined)delete ed[key];else ed[key]=val;saveEdits(ed);updateIndicator(window.__published||{},ed)}
+const posterRange=document.getElementById("posterWidthRange");const posterVal=document.getElementById("posterWidthVal");
+function onPoster(){applyPosterWidth(posterRange.value);posterVal.textContent=posterRange.value;commitSetting(POSTER_KEY,posterRange.value,"210")}
+posterRange.addEventListener("input",onPoster);posterRange.addEventListener("change",onPoster);
+document.getElementById("posterWidthReset").addEventListener("click",()=>{posterRange.value=210;onPoster()});
+const tabsSelect=document.getElementById("tabsOrientSelect");
+tabsSelect.addEventListener("change",()=>{applyTabsOrient(tabsSelect.value);commitSetting(TABS_KEY,tabsSelect.value,"vertical")});
 const bgPicker=document.getElementById("bgColorPicker");
 function commitBg(){const ed=loadEdits();ed[BG_KEY]=bgPicker.value;saveEdits(ed);updateIndicator(window.__published||{},ed)}
 bgPicker.addEventListener("input",()=>{applyTheme(bgPicker.value);commitBg()});
