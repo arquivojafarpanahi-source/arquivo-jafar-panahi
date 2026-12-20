@@ -102,8 +102,8 @@
   "film_mxw115re_0ko3-meta": "2016· Direção: Jafar Panahi",
   "film_mxw116m0_rh05-title": "3 Faces/Se rokh",
   "film_mxw116m0_rh05-meta": "2018 · Direção: Jafar Panahi",
-  "film_mxw116m0_rh05-synopsis": "Sinopse do filme. Edite aqui.",
-  "film_mxw115re_0ko3-synopsis": "Sinopse do filme. Edite aqui.",
+  "film_mxw116m0_rh05-synopsis": "SINOPSE",
+  "film_mxw115re_0ko3-synopsis": "SINOPSE",
   "film_mxw117lm_yr1m-title": "Hidden",
   "film_mxw117lm_yr1m-meta": "2020 · Direção: Jafar Panahi",
   "film_mxw118k2_ie23-title": "Life/Shahed",
@@ -140,10 +140,28 @@
   "films-subtitle": "Filmes em que Panahi desempenhou o papel de diretor. Estão incluídos curtas e longas-metragens.&nbsp;<br><div>A maior parte das obras não está disponível gratuitamente na internet.</div>",
   "films-title": "Filmes",
   "sobre-title": "Sobre",
-  "biblio-subtitle": "Levantamentos de documentos importantes e que podem auxiliar na compreensão de suas obras e de sua trajetória.<br>Estão incluídas ainda compilações de entrevistas e uma compilação de legendas de seus filmes.<br>",
+  "biblio-subtitle": "Levantamentos de documentos importantes e que podem auxiliar na compreensão de suas obras e de sua trajetória.<br>Está incluída ainda uma compilação de entrevistas disponibilizadas no YouTube.<br>",
   "__added_biblio__": [
     {
       "id": "biblio_mxw21kwp_w1h5"
     }
-  ]
+  ],
+  "biblio1-title": "Texto 1: Defesa de Jafar Panahi traduzida para o português",
+  "biblio1-desc": "Tradução realizada por Victor Hugo Cruz Freire, a partir da versão em inglês apresentada no livro <i>Jafar Panahi: Interviews</i>, editado por Drew Todd (2019).",
+  "__link__biblio1-link": "https://drive.google.com/file/d/1-gg3Nv49oiZdYAETV6zkTOwxlNUJbAn9/view?usp=sharing",
+  "film_mxw0zz97_ipnl-synopsis": "SINOPSE",
+  "film_mxw10qn8_5r9v-synopsis": "SINOPSE",
+  "film_mxw1123q_dkib-synopsis": "SINOPSE",
+  "film_mxw113q9_4z6p-synopsis": "SINOPSE",
+  "film_mxw114su_hrw7-synopsis": "SINOPSE",
+  "film_mxw117lm_yr1m-synopsis": "SINOPSE",
+  "film_mxw118k2_ie23-synopsis": "SINOPSE",
+  "film_mxw119eu_sdt6-synopsis": "SINOPSE",
+  "film_mxw11aak_eduu-synopsis": "SINOPSE",
+  "__removed_biblio__": [
+    "biblio_mxw21kwp_w1h5",
+    "biblio2",
+    "biblio3"
+  ],
+  "biblio-title": "Material extra"
 }
